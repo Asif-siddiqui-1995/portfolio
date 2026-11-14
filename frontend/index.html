@@ -5,6 +5,17 @@
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Portfolio</title>
+
+        <!-- One font request, started early (was 4 render-blocking @imports in CSS) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap"
+        />
+
+        <!-- Hero portrait is the largest image above the fold -->
+        <link rel="preload" as="image" href="/man-cutout.webp" type="image/webp" />
     </head>
     <body>
         <div id="root"></div>

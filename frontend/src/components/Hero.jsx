@@ -21,17 +21,23 @@ const FIBER_PROPS = {
     flow: 0.9,
     particles: 0.9,
     sparkle: 1,
+    // Cap canvas resolution: the glow is soft anyway, and 1.5x instead of
+    // 2x on retina screens draws ~44% fewer pixels per frame.
+    dpr: 1.5,
 };
 
 // Lighter settings for phones and low-core devices.
 const LITE_OVERRIDES = {layers: 2, threads: 36, particles: 0.5};
 
-// Returns null until the browser is idle (after first paint), then the
-// props to render GhostFibers with.
-function useDeferredFiberProps() {
+// Returns null until `enabled` is true and the browser is idle, then the
+// props to render GhostFibers with. Waiting for the intro to finish keeps
+// two WebGL canvases (intro + hero) from rendering at the same time.
+function useDeferredFiberProps(enabled) {
     const [props, setProps] = useState(null);
 
     useEffect(() => {
+        if (!enabled) return;
+
         const start = () => {
             const lite =
                 window.matchMedia("(max-width: 768px)").matches ||
@@ -47,7 +53,7 @@ function useDeferredFiberProps() {
 
         const id = setTimeout(start, 200);
         return () => clearTimeout(id);
-    }, []);
+    }, [enabled]);
 
     return props;
 }
@@ -57,7 +63,7 @@ const stagger = (i) => ({"--i": i});
 
 // `ready` becomes true when the intro finishes -> content animates in
 export default function Hero({ready = true}) {
-    const fiberProps = useDeferredFiberProps();
+    const fiberProps = useDeferredFiberProps(ready);
 
     return (
         <section className={`hero${ready ? " is-ready" : ""}`} id="home">

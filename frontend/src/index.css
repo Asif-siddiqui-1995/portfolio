@@ -1,5 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+/* Google Fonts are loaded from index.html (one <link> + preconnect) instead
+   of @import here, which blocked rendering behind a chain of requests. */
 * {
     box-sizing: border-box;
 }
@@ -381,11 +381,13 @@ button {
     pointer-events: none;
 }
 
-/* Ensure text stays readable over the left side */
+/* Ensure text stays readable over the left side.
+   This overlay spans the whole page, so it must stay BEHIND section
+   content (z-index -1) — otherwise it lays a dark film over every heading. */
 .ambient-glow {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: -1;
     pointer-events: none;
     background: linear-gradient(
         90deg,

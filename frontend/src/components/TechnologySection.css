@@ -99,8 +99,8 @@
         ),
         linear-gradient(145deg, rgba(27, 26, 25, 0.9), rgba(10, 10, 10, 0.97));
 
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    /* No backdrop-filter: the 90–97% opaque background hides it anyway,
+       and blurring behind 6 tilting cards is expensive. */
 
     transform: perspective(1000px) rotateX(var(--rotate-x))
         rotateY(var(--rotate-y));
@@ -144,7 +144,8 @@
 
 .tech-card-scan {
     position: absolute;
-    top: -100%;
+    top: 0;
+    transform: translateY(-143%);
     left: 0;
     width: 100%;
     height: 70%;
@@ -340,15 +341,26 @@
     }
 }
 
+/* Animates transform (GPU) instead of `top` (layout every frame).
+   The scan is 70% of the card's height, so card-relative -100% / 150%
+   becomes -143% / 215% of its own height. */
 @keyframes tech-scan {
     0%,
     20% {
-        top: -100%;
+        transform: translateY(-143%);
     }
     70%,
     100% {
-        top: 150%;
+        transform: translateY(215%);
     }
+}
+
+/* Pause every looping animation while the section is off screen.
+   TechnologySection.jsx toggles data-in-view with an IntersectionObserver. */
+.technology-section[data-in-view="false"] *,
+.technology-section[data-in-view="false"] *::before,
+.technology-section[data-in-view="false"] *::after {
+    animation-play-state: paused;
 }
 
 @keyframes tech-card-arrive {

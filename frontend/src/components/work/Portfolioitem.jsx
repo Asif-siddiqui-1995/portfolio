@@ -1,4 +1,5 @@
-import {ArrowUpRight, FileText, Play, Trash2} from "lucide-react";
+import {ArrowUpRight, FileText, Play} from "lucide-react";
+import {cloudinaryImage} from "./API";
 
 export default function PortfolioItem({file, type, onDelete, onSelectImage}) {
     return (
@@ -48,9 +49,12 @@ export default function PortfolioItem({file, type, onDelete, onSelectImage}) {
                     aria-label={`View ${file.title}`}
                 >
                     <img
-                        src={file.src}
+                        src={cloudinaryImage(file.src, 800)}
+                        srcSet={`${cloudinaryImage(file.src, 600)} 600w, ${cloudinaryImage(file.src, 1200)} 1200w`}
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         alt={file.title}
                         loading="lazy"
+                        decoding="async"
                         onError={() =>
                             console.error("Image failed to load:", file.src)
                         }

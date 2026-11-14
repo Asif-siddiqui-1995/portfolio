@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600&display=swap");
+/* Bebas Neue + Oswald are loaded from index.html. */
 
 .hero {
     --orange: #ff6a1a;
@@ -10,6 +10,23 @@
     overflow: hidden;
     background: #080808;
     color: #fff;
+}
+
+/* Hero-only left shade over the portrait (replaces the old page-wide
+   .ambient-glow overlay). z-index 1 + painted after .hero-visual puts it
+   above the image but below .hero-copy (z-index 2). */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 4, 3, 0.48) 0%,
+        rgba(5, 4, 3, 0.2) 35%,
+        transparent 65%
+    );
 }
 
 /* darkens the left so text stays readable over the fibers */
@@ -281,10 +298,13 @@
 .halo-outer {
     width: 70.8%;
     border: 3px solid #ffb066;
+    /* Glow is painted once at full strength; the pulse is done with
+       opacity so the animation stays on the GPU (animating box-shadow /
+       filter repainted this large glow every frame). */
     box-shadow:
-        0 0 18px #ff6a1a,
-        0 0 60px rgba(255, 106, 26, 0.75),
-        inset 0 0 44px rgba(255, 106, 26, 0.5);
+        0 0 35px #ff6a1a,
+        0 0 90px rgba(255, 106, 26, 0.9),
+        inset 0 0 55px rgba(255, 106, 26, 0.65);
 
     animation: energyRotate 7s linear infinite;
 }
@@ -293,53 +313,39 @@
 .halo-inner {
     width: 78%;
     border: 1px solid rgba(255, 217, 168, 0.3);
-    box-shadow: 0 0 24px rgba(255, 106, 26, 0.25);
+    box-shadow:
+        0 0 35px rgba(255, 106, 26, 0.7),
+        inset 0 0 20px rgba(255, 106, 26, 0.25);
 
     animation: innerBreath 2.8s ease-in-out infinite;
 }
 
-/* Flowing energy around the outer ring */
+/* Flowing energy around the outer ring (transform + opacity only) */
 @keyframes energyRotate {
     0% {
         transform: translate(-50%, -50%) rotate(0deg);
-        filter: brightness(0.85);
-        box-shadow:
-            0 0 18px #ff6a1a,
-            0 0 45px rgba(255, 106, 26, 0.5),
-            inset 0 0 30px rgba(255, 106, 26, 0.35);
-    }
-
-    50% {
-        filter: brightness(1.5);
-        box-shadow:
-            0 0 35px #ff6a1a,
-            0 0 90px rgba(255, 106, 26, 0.9),
-            inset 0 0 55px rgba(255, 106, 26, 0.65);
-    }
-
-    100% {
-        transform: translate(-50%, -50%) rotate(360deg);
-        filter: brightness(0.85);
-        box-shadow:
-            0 0 18px #ff6a1a,
-            0 0 45px rgba(255, 106, 26, 0.5),
-            inset 0 0 30px rgba(255, 106, 26, 0.35);
-    }
-}
-
-/* Soft inner-ring breathing effect */
-@keyframes innerBreath {
-    0%,
-    100% {
-        opacity: 0.45;
-        box-shadow: 0 0 15px rgba(255, 106, 26, 0.2);
+        opacity: 0.6;
     }
 
     50% {
         opacity: 1;
-        box-shadow:
-            0 0 35px rgba(255, 106, 26, 0.7),
-            inset 0 0 20px rgba(255, 106, 26, 0.25);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 0.6;
+    }
+}
+
+/* Soft inner-ring breathing effect (opacity only) */
+@keyframes innerBreath {
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
     }
 }
 

@@ -19,8 +19,8 @@ export default function usePortfolioFiles(project) {
     const [error, setError] = useState("");
 
     const refresh = useCallback(
-        async (shouldUpdate = () => true) => {
-            const loaded = await fetchPortfolioFiles(uploadKey);
+        async (shouldUpdate = () => true, fresh = true) => {
+            const loaded = await fetchPortfolioFiles(uploadKey, {fresh});
 
             if (shouldUpdate()) {
                 setFiles(loaded);
@@ -41,7 +41,8 @@ export default function usePortfolioFiles(project) {
             setFiles([]);
 
             try {
-                await refresh(() => !cancelled);
+                // Normal opens may use the browser's short-lived cache.
+                await refresh(() => !cancelled, false);
             } catch (err) {
                 if (!cancelled) {
                     setError(`Could not load portfolio: ${err.message}`);

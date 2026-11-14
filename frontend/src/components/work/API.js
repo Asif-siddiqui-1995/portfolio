@@ -66,9 +66,22 @@ function assertOk(response, data, fallbackMessage) {
     }
 }
 
-export async function fetchPortfolioFiles(uploadKey) {
+// Cloudinary can resize and re-encode images on the fly (WebP/AVIF, tuned
+// quality) by adding a transformation to the URL. Originals can be several
+// MB each, so this is the biggest load-time win in the gallery.
+export function cloudinaryImage(src, width) {
+    if (!src || !src.includes("res.cloudinary.com")) return src;
+
+    return src.replace(
+        "/image/upload/",
+        `/image/upload/f_auto,q_auto,c_limit,w_${width}/`,
+    );
+}
+
+// `fresh` skips the browser cache, e.g. right after an upload or delete.
+export async function fetchPortfolioFiles(uploadKey, {fresh = false} = {}) {
     const response = await fetch(`${API_BASE}/api/portfolio/${uploadKey}`, {
-        cache: "no-store",
+        cache: fresh ? "no-cache" : "default",
     });
 
     const data = await readResponse(response);

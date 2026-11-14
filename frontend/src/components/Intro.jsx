@@ -23,6 +23,7 @@ const FIBER_PROPS = {
     depthOfField: 0.85,
     glow: 0.8,
     vignette: 0.3,
+    dpr: 1.5, // cap canvas resolution on retina screens
 };
 
 // True once the browser is idle (after the title has started drawing).

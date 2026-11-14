@@ -1,4 +1,5 @@
 import {X} from "lucide-react";
+import {cloudinaryImage} from "./API";
 
 export default function ImageLightbox({image, onClose}) {
     return (
@@ -19,7 +20,7 @@ export default function ImageLightbox({image, onClose}) {
                 <X size={22} />
             </button>
 
-            <img src={image.src} alt={image.title} />
+            <img src={cloudinaryImage(image.src, 2000)} alt={image.title} />
 
             <span>{image.title}</span>
         </div>
