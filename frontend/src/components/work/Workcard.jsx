@@ -1,49 +1,35 @@
 import {ArrowUpRight} from "lucide-react";
 import ProjectTitle from "./Projecttitle";
 
-export default function WorkCard({project, position, onOpen}) {
-    const tabIndex = position === "active" ? 0 : -1;
-
+// One category tile. The whole card is clickable: the CTA button's ::after
+// stretches over the card, so there is a single focusable control.
+export default function WorkCard({project, onOpen}) {
     return (
         <article
-            className={`work-card work-card-${position}`}
+            className="work-card"
             style={{"--project-accent": project.color}}
-            aria-hidden={position !== "active"}
         >
-            <div className="work-category-card">
-                <div className="work-card-orbit orbit-one" />
-                <div className="work-card-orbit orbit-two" />
-
-                <span className="work-image-number">{project.number} / 04</span>
-
-                <span className="work-category-kicker">{project.category}</span>
-
-                <ProjectTitle project={project} />
-
-                <p>{project.description}</p>
-
-                <button
-                    type="button"
-                    className="work-image-open"
-                    onClick={() => onOpen(project)}
-                    aria-label={`Explore ${project.title}`}
-                    tabIndex={tabIndex}
-                >
-                    <ArrowUpRight size={23} />
-                </button>
-
-                <button
-                    type="button"
-                    className="work-explore-button"
-                    onClick={() => onOpen(project)}
-                    tabIndex={tabIndex}
-                >
-                    EXPLORE PORTFOLIO
-                    <ArrowUpRight size={15} />
-                </button>
-
-                <span className="work-category-index">{project.number}</span>
+            <div className="work-card-top">
+                <span className="work-card-number">{project.number}</span>
+                <span className="work-card-kicker">{project.category}</span>
             </div>
+
+            <div className="work-card-body">
+                <ProjectTitle project={project} />
+                <p>{project.description}</p>
+            </div>
+
+            <button
+                type="button"
+                className="work-card-cta"
+                onClick={() => onOpen(project)}
+                aria-label={`Explore ${project.title} portfolio`}
+            >
+                <span>Explore portfolio</span>
+                <span className="work-card-cta-icon" aria-hidden="true">
+                    <ArrowUpRight size={16} />
+                </span>
+            </button>
         </article>
     );
 }
